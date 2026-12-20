@@ -1,0 +1,42 @@
+/* Publication citations and media. These rules also apply to the offline editor. */
+.publications .work, .sample .work { --year: 4.65rem; }
+.work-main { min-width: 0; }
+.work-info .work-title { font-weight: 660; }
+.work-info .work-meta { color: #555650; }
+.work-meta em { color: #393d37; }
+.work-top:has(+ .work-actions) { padding-bottom: .95rem; }
+.work-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.15rem; margin: 0 var(--gutter) 1.45rem calc(var(--gutter) + var(--year)); }
+.work-actions .text-link, .media-tools .text-link { margin: 0; font-size: .96rem; line-height: 1.5; text-decoration: underline; text-decoration-color: #b48b74; text-underline-offset: .25em; }
+.work-actions .text-link:hover { color: var(--ink); }
+.work-kind { font-size: .88rem; font-weight: 550; color: var(--muted); line-height: 1.4; }
+.work-actions .btn, .media-tools .btn { font-size: .94rem; min-height: 42px; padding: .55rem 1rem; }
+.work.with-media { display: grid; grid-template-columns: minmax(0,1fr) min(29%, 318px); align-items: start; }
+.work.with-media.work-posters { grid-template-columns: minmax(0,1fr) 196px; }
+.work-figure { margin: 1.65rem var(--gutter) 1.65rem 0; }
+.work-figure figcaption { font-size: .83rem; margin-top: .5rem; }
+.work-enlarge { display: block; width: 100%; background: var(--sand); cursor: zoom-in; border-radius: 4px; overflow: hidden; box-shadow: 0 0 0 1px #0001,0 5px 16px #2b241713; }
+.work-enlarge img { width: 100%; height: auto; object-fit: contain; max-height: 330px; }
+.work-posters .work-enlarge img { max-height: 225px; }
+.media-view { width: fit-content; max-width: 94vw; padding: 0; }
+.media-view img { width: auto; max-width: 100%; max-height: none; margin-inline: auto; }
+.media-tools { position: sticky; top: 0; display: flex; align-items: center; justify-content: flex-end; gap: 1.5rem; background: var(--paper); padding: .7rem 1rem; }
+.media-credit { font-size: .9rem; padding: .65rem 1rem; max-width: 52ch; overflow-wrap: anywhere; }
+@media (max-width: 1000px) {
+  .work.with-media .work-top { grid-template-columns: 1fr auto; gap: .7rem; }
+  .work.with-media .work-info { grid-column: 1 / -1; grid-row: 2; }
+  .work.with-media .work-hint { grid-column: 2; grid-row: 1; }
+  .work.with-media .work-body, .work.with-media .work-actions { margin-left: var(--gutter); }
+}
+@media (max-width: 760px) {
+  .work.with-media, .work.with-media.work-posters { grid-template-columns: 100%; }
+  .work-figure { width: min(316px, calc(100% - var(--gutter)*2)); margin: .25rem auto 1.35rem; }
+  .work-posters .work-figure { width: 158px; }
+  .work-actions { margin-left: var(--gutter); align-items: flex-start; }
+  .work-actions .work-kind { width: 100%; }
+  .work-actions .text-link { align-self: center; }
+  .publications h2 { margin-bottom: .7rem; }
+}
+@media (max-width: 470px) {
+  .pub-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pub-tab:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
